@@ -2,7 +2,7 @@
 name = "fairbot-different-proof-systems"
 version = "0.1.0"
 requires-python = ">=3.13"
-dependencies = ["rtableau"]
+dependencies = ["rtableau", "jupyter"]
 
 [tool.uv.sources]
 rtableau = { git = "https://github.com/transhumanist-atom-understander/wrap-provability", branch = "main" }
