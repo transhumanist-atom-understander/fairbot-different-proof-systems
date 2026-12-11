@@ -1,0 +1,11 @@
+[project]
+name = "fairbot-different-proof-systems"
+version = "0.1.0"
+description = "FairBots that search proofs in different orders, checked by decide-provability"
+requires-python = ">=3.13"
+dependencies = ["rtableau"]
+
+# Boxes of several systems are experimental: they are on this branch of the wrapper, and need
+# the branch of the same name of decide-provability.
+[tool.uv.sources]
+rtableau = { git = "https://github.com/transhumanist-atom-understander/wrap-provability", branch = "claude/sharp-keller-cl98d2" }
