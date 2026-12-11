@@ -27,8 +27,12 @@ with the system sound, in a model whose first world has the proofs in the order
 
     □₁D₂ ≺ □₁D₁ ≺ □₂D₁ ≺ □₂D₂
 
-which is each bot finding the proof that the other defects before the proof that it does
-itself: the post's "which defection proof came first?" has an answer for each order. So mutual
+for the post's bot, which is each bot finding the proof that the other defects before the proof
+that it does itself: the post's "which defection proof came first?" has an answer for each
+order. The LessWrong bot has the opponent's boxes inside its own, `C₁ ↔ □₁□₂C₂ ≼ □₁(□₂D₂ ≺ □₂D₁)`,
+so each asks about the other's order, and for it the model has `□₂D₂ ≺ □₂D₁` and
+`□₁D₁ ≺ □₁D₂`: in each order the proof that its own bot defects comes first, which is what the
+other bot is looking for. So mutual
 cooperation is not a theorem either, for either bot. Two systems with nothing assumed of them
 are the same. What survives in every setting: no bot both cooperates and defects, no bot is
 exploited if its system is consistent, and if the systems are sound one cooperates if and only
