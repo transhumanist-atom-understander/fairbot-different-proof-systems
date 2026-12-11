@@ -32,8 +32,9 @@ Three settings for two such bots playing each other:
 A claim is an outcome under an assumption: nothing, that each system is consistent, or that
 each is sound about what the bots search for (`□X → X`). What the bots are is taken to be
 true, and provable in each system. A claim whose tableau doesn't close gets a countermodel; one
-whose tableau is too large gets a search for a countermodel on small frames, and failing that
-a chain of lemmas.
+whose tableau is too large is tried in the countermodels of the other claims, then gets a
+search for a countermodel on small frames, and on frames where the two systems see the same,
+and failing that a chain of lemmas.
 """
 
 import argparse
@@ -98,26 +99,42 @@ def sentence(premises, boxes, assumption, outcome):
     return f"{given} → {claim}"
 
 
+def _forests(systems, n):
+    """The forests of `n` worlds, each of one of `systems`: sorted tuples of pairs, a world's
+    system and the forest below it."""
+    if n == 0:
+        return [()]
+    found = set()
+    for first in range(1, n + 1):
+        for below in _forests(systems, first - 1):
+            for rest in _forests(systems, n - first):
+                for system in systems:
+                    found.add(tuple(sorted(((system, below),) + rest)))
+    return sorted(found)
+
+
 def frames(systems, worlds):
     """Frames of at most `worlds` worlds below the first, each of one of `systems`, as Lean
     terms, the smaller first."""
-    def trees(n):   # forests of n worlds, as sorted tuples of (system, forest)
-        if n == 0:
-            return [()]
-        found = set()
-        for first in range(1, n + 1):
-            for below in trees(first - 1):
-                for rest in trees(n - first):
-                    for system in systems:
-                        found.add(tuple(sorted(((system, below),) + rest)))
-        return sorted(found)
-
     def term(forest):
         return "[" + ", ".join("{ " + ", ".join(([f"system := {s}"] if s else []) + ([f"sees := {term(b)}"] if b else [])) + " }" for s, b in forest) + "]"
 
     for n in range(worlds + 1):
-        for forest in trees(n):
+        for forest in _forests(systems, n):
             yield "{ sees := " + term(forest) + " }" if forest else "{}"
+
+
+def doubled(worlds):
+    """Frames for two orders of one system's proofs: a frame of one system, of at most `worlds`
+    worlds below the first, with each world below the first there twice, once for each
+    system, so that the two systems see the same. The smaller first."""
+    def double(forest):
+        return "[" + ", ".join("{ " + f"system := {system}" + (f", sees := {double(below)}" if below else "") + " }"
+                               for _, below in forest for system in (1, 2)) + "]"
+
+    for n in range(1, worlds + 1):
+        for forest in _forests([0], n):
+            yield "{ sees := " + double(forest) + " }"
 
 
 def chains(premises, boxes, outcome, assumption):
@@ -130,13 +147,17 @@ def chains(premises, boxes, outcome, assumption):
         return
     persist = [f"{letter} → {box}{letter}" for letter in LETTERS[:2] for box in boxes]
     for depth in (1, 2):
-        main = f"({' ∧ '.join(f'{box * depth}({both})' if len(box) == 1 else f'{box}' * depth + f'({both})' for box in boxes)} ∧ {assumption}) → ({both})"
+        main = f"({' ∧ '.join(box * depth + f'({both})' for box in boxes)} ∧ {assumption}) → ({both})"
         lemmas = [(premises, main)] + [(premises, p) for p in persist]
         yield lemmas + [([main] + persist, f"({assumption}) → ({outcome})")]
 
 
-def decide(d, premises, boxes, assumption, outcome, worlds):
-    """The verdict on a claim, and what shows it: a countermodel, or a chain of lemmas."""
+def decide(d, quick, premises, boxes, assumption, outcome, worlds, known):
+    """The verdict on a claim, and what shows it: a countermodel, or a chain of lemmas. `d`
+    builds the tableau and searches the larger frames, and `quick` does the rest, with less
+    time for each thing. `known` are
+    countermodels to other claims about the same bots, which are tried on this one before a
+    frame is searched."""
     s = sentence(premises, boxes, assumption, outcome)
     try:
         if d.closed(s):
@@ -144,8 +165,17 @@ def decide(d, premises, boxes, assumption, outcome, worlds):
         return "NOT a theorem", d.models_lean(s)[0]
     except TimeoutError:
         pass
+    for model in known:
+        if not quick.satisfied(s, model):
+            return "NOT a theorem (a countermodel to another claim)", model
     systems = [0] if boxes == ["□"] else [1, 2]
     for frame in frames(systems, worlds):
+        try:
+            if model := quick.model_on(f"¬({s})", frame):
+                return "NOT a theorem (model found on a frame)", model
+        except TimeoutError:
+            pass
+    for frame in doubled(2) if len(boxes) == 2 else []:
         try:
             if model := d.model_on(f"¬({s})", frame):
                 return "NOT a theorem (model found on a frame)", model
@@ -154,8 +184,8 @@ def decide(d, premises, boxes, assumption, outcome, worlds):
     conclusion = f"({assumption}) → ({outcome})" if assumption else outcome
     for chain in chains(premises, boxes, outcome, assumption):
         try:
-            if d.proved(premises, conclusion, chain):
-                return "theorem (by a chain of lemmas)", "\n".join(f"  {shown}" for _, shown in chain)
+            if quick.proved(premises, conclusion, chain):
+                return "theorem (by a chain of lemmas)", "\n".join(shown for _, shown in chain)
         except TimeoutError:
             pass
     return "UNDECIDED: tableau too large, no small countermodel, no chain", None
@@ -177,22 +207,32 @@ SOLO = {"CooperateBot": {"cooperates": f"C{ME}", "doesn't defect": f"¬D{ME}"},
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("decider", help="a checkout of decide-provability, on claude/sharp-keller-cl98d2")
-    parser.add_argument("--timeout", type=float, default=5, help="seconds for each tableau or frame (default 5)")
+    parser.add_argument("--timeout", type=float, default=20, help="seconds for each tableau, and each larger frame (default 20)")
+    parser.add_argument("--quick", type=float, default=2, help="seconds for each small frame, and each lemma (default 2)")
     parser.add_argument("--worlds", type=int, default=3, help="most worlds below the first in the frames searched (default 3)")
     parser.add_argument("--models", action="store_true", help="print the countermodels and chains")
     args = parser.parse_args()
 
-    with Decider(args.decider, timeout=args.timeout) as d:
+    with Decider(args.decider, timeout=args.timeout) as d, Decider(args.decider, timeout=args.quick) as quick:
         def report(title, premises, boxes, about, outcomes):
             print(f"\n## {title}\n")
             for premise in premises:
                 print(f"    {premise}")
             print()
-            for (name, outcome), (assumed, assumption) in itertools.product(outcomes.items(), assumptions(boxes, about).items()):
-                verdict, shown = decide(d, premises, boxes, assumption, outcome, args.worlds)
-                print(f"- {name}{', if ' + assumed if assumed else ''}:  {assumed + ' → ' if assumed else ''}{outcome}  —  {verdict}", flush=True)
-                if shown and args.models:
-                    print("\n" + "\n".join("      " + line for line in shown.split("\n")) + "\n")
+            known = []
+            for name, outcome in outcomes.items():
+                proved = False   # under a weaker assumption, so under the stronger ones too
+                for assumed, assumption in assumptions(boxes, about).items():
+                    if proved:
+                        verdict, shown = "theorem (it is one with less assumed)", None
+                    else:
+                        verdict, shown = decide(d, quick, premises, boxes, assumption, outcome, args.worlds, known)
+                    proved = verdict.startswith("theorem")
+                    if verdict.startswith("NOT") and shown not in known:
+                        known.append(shown)
+                    print(f"- {name}{', if ' + assumed if assumed else ''}:  {assumed + ' → ' if assumed else ''}{outcome}  —  {verdict}", flush=True)
+                    if shown and args.models:
+                        print("\n" + "\n".join("      " + line for line in shown.split("\n")) + "\n")
 
         for bot_name, bot in BOTS.items():
             for setting in ("one order", "two orders", "two systems"):
