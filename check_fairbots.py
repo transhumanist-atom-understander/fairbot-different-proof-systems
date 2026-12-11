@@ -20,6 +20,9 @@ Two bots, each of which searches the proofs of one system, in one order:
 
         C₁ ↔ □□C₂ ≼ □(□D₂ ≺ □D₁)            D₁ ↔ □(□D₂ ≺ □D₁) ≺ □□C₂
 
+    With two boxes the outer ones are the bot's own, of the proofs it searches, and the inner
+    ones the opponent's: `C₁ ↔ □₁□₂C₂ ≼ □₁(□₂D₂ ≺ □₂D₁)`.
+
 Three settings for two such bots playing each other:
 
   * `one order`: both search the proofs of one system in one order, so both have `□`.
@@ -45,18 +48,20 @@ from rtableau import Decider
 ME, YOU = "₁", "₂"
 
 
-def noting(me, you, box):
+def noting(me, you, box, theirs):
     """The post's bot `me` against `you`, searching the proofs of `box`: its definition, and
-    the sentences it searches for proofs of."""
+    the sentences it searches for proofs of. It has nothing to say of `theirs`, the box of
+    the proofs that `you` searches."""
     C, D, Cy, Dy = f"C{me}", f"D{me}", f"C{you}", f"D{you}"
     defect = f"{box}{Dy} ≺ {box}{Cy} ∧ {box}{Dy} ≺ {box}{D}"
     return [f"{D} ↔ {defect}", f"{C} ↔ {box}{Cy} ∧ ¬({defect})"], [Cy, Dy, D]
 
 
-def lesswrong(me, you, box):
-    """The LessWrong bot `me` against `you`, searching the proofs of `box`."""
+def lesswrong(me, you, box, theirs):
+    """The LessWrong bot `me` against `you`, searching the proofs of `box` for sentences about
+    the proofs of `theirs`, which `you` searches: the inner boxes are the opponent's."""
     C, D, Cy, Dy = f"C{me}", f"D{me}", f"C{you}", f"D{you}"
-    cooperate, defect = f"{box}{Cy}", f"({box}{Dy} ≺ {box}{D})"
+    cooperate, defect = f"{theirs}{Cy}", f"({theirs}{Dy} ≺ {theirs}{D})"
     return ([f"{C} ↔ {box}{cooperate} ≼ {box}{defect}", f"{D} ↔ {box}{defect} ≺ {box}{cooperate}"],
             [cooperate, defect])
 
@@ -69,8 +74,8 @@ def game(bot, setting):
     """Two of `bot` against each other in `setting`: the premises, the boxes, and the sentences
     `X` of which consistency and soundness are assumed."""
     boxes = ["□"] if setting == "one order" else ["□₁", "□₂"]
-    mine, searched1 = bot(ME, YOU, boxes[0])
-    yours, searched2 = bot(YOU, ME, boxes[-1])
+    mine, searched1 = bot(ME, YOU, boxes[0], boxes[-1])
+    yours, searched2 = bot(YOU, ME, boxes[-1], boxes[0])
     about = list(dict.fromkeys(LETTERS + searched1 + searched2 + ["⊥"]))
     bridges = [f"□₁{x} ↔ □₂{x}" for x in about] if setting == "two orders" else []
     return mine + yours + bridges, boxes, about
@@ -78,7 +83,7 @@ def game(bot, setting):
 
 def against(bot, opponent):
     """`bot` against a bot that always cooperates or always defects, in one system."""
-    mine, searched = bot(ME, YOU, "□")
+    mine, searched = bot(ME, YOU, "□", "□")
     theirs = {"CooperateBot": [f"C{YOU} ↔ ⊤", f"D{YOU} ↔ ⊥"], "DefectBot": [f"C{YOU} ↔ ⊥", f"D{YOU} ↔ ⊤"]}[opponent]
     return mine + theirs, ["□"], list(dict.fromkeys(LETTERS + searched + ["⊥"]))
 
