@@ -1,0 +1,9 @@
+[project]
+name = "fairbot-different-proof-systems"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = ["rtableau"]
+
+# Boxes of several systems: wrap-provability#5, which needs decide-provability#3.
+[tool.uv.sources]
+rtableau = { git = "https://github.com/transhumanist-atom-understander/wrap-provability", branch = "claude/zealous-dijkstra-s7jz75" }
