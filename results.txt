@@ -261,9 +261,13 @@
         { system := 2, letters := ["D₁", "D₂"], sees := [
           { system := 1, letters := ["D₂", "D₁"] } ] } ] }
 
-- bot 1 doesn't defect, if consistent:  consistent → ¬D₁  —  NOT a theorem (a countermodel to another claim)
+- bot 1 doesn't defect, if consistent:  consistent → ¬D₁  —  NOT a theorem
 
       { letters := ["D₁", "D₂"], order := [["□₁D₂", "□₂D₁"], ["□₁D₁", "□₂D₂"]], sees := [
+        { system := 1, letters := ["D₂", "D₁"], sees := [
+          { system := 2, letters := ["D₁", "D₂"] } ] },
+        { system := 2, letters := ["D₁", "D₂"], sees := [
+          { system := 1, letters := ["D₂", "D₁"] } ] },
         { system := 1, letters := ["D₂", "D₁"], sees := [
           { system := 2, letters := ["D₁", "D₂"] } ] },
         { system := 2, letters := ["D₁", "D₂"], sees := [
@@ -285,9 +289,13 @@
         { system := 2, letters := ["D₁", "D₂"], sees := [
           { system := 1, letters := ["D₂", "D₁"] } ] } ] }
 
-- bot 2 doesn't defect, if consistent:  consistent → ¬D₂  —  NOT a theorem (a countermodel to another claim)
+- bot 2 doesn't defect, if consistent:  consistent → ¬D₂  —  NOT a theorem
 
-      { letters := ["D₁", "D₂"], order := [["□₁D₂", "□₂D₁"], ["□₁D₁", "□₂D₂"]], sees := [
+      { letters := ["D₂", "D₁"], order := [["□₁D₂", "□₂D₁"], ["□₁D₁", "□₂D₂"]], sees := [
+        { system := 1, letters := ["D₂", "D₁"], sees := [
+          { system := 2, letters := ["D₁", "D₂"] } ] },
+        { system := 2, letters := ["D₁", "D₂"], sees := [
+          { system := 1, letters := ["D₂", "D₁"] } ] },
         { system := 1, letters := ["D₂", "D₁"], sees := [
           { system := 2, letters := ["D₁", "D₂"] } ] },
         { system := 2, letters := ["D₁", "D₂"], sees := [
@@ -412,9 +420,9 @@
 
 - one cooperates iff the other does, if consistent:  consistent → C₁ ↔ C₂  —  theorem
 - one cooperates iff the other does, if sound:  sound → C₁ ↔ C₂  —  theorem (it is one with less assumed)
-- mutual cooperation:  C₁ ∧ C₂  —  NOT a theorem (a countermodel to another claim)
+- mutual cooperation:  C₁ ∧ C₂  —  NOT a theorem
 
-      { letters := ["D₁", "D₂"], order := [["□(□D₂ ≺ □D₁)", "□(□D₁ ≺ □D₂)"], ["□□C₂", "□□C₁"]] }
+      { letters := ["D₁", "C₂"], order := [["□(□D₂ ≺ □D₁)", "□□C₁", "□(□D₁ ≺ □D₂)"], ["□□C₂"]] }
 
 - mutual cooperation, if consistent:  consistent → C₁ ∧ C₂  —  theorem (by a chain of lemmas)
 
@@ -510,7 +518,7 @@
           { system := 1, letters := ["D₂", "D₁"] },
           { system := 2, letters := ["D₂", "D₁"] } ] } ] }
 
-- one cooperates iff the other does:  C₁ ↔ C₂  —  NOT a theorem (a countermodel to another claim)
+- one cooperates iff the other does:  C₁ ↔ C₂  —  NOT a theorem
 
       { letters := ["C₁", "D₂"], order := [["□₁□₂C₂", "□₁(□₂D₂ ≺ □₂D₁)", "□₂(□₁D₁ ≺ □₁D₂)"], ["□₂□₁C₁"]] }
 

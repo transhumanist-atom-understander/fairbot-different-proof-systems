@@ -5,10 +5,10 @@
 [decide-provability](https://github.com/transhumanist-atom-understander/decide-provability)
 say which are theorems, through
 [its wrapper](https://github.com/transhumanist-atom-understander/wrap-provability). Boxes of
-several systems are experimental, so both are on their branch `claude/sharp-keller-cl98d2`:
+several systems are experimental, so both are on their branch `claude/zealous-dijkstra-s7jz75`:
 `pyproject.toml` asks for the wrapper there, and the decider is a checkout given to the script.
 
-    $ git clone -b claude/sharp-keller-cl98d2 https://github.com/transhumanist-atom-understander/decide-provability
+    $ git clone -b claude/zealous-dijkstra-s7jz75 https://github.com/transhumanist-atom-understander/decide-provability
     $ uv run check_fairbots.py decide-provability --models > results.txt
 
 That takes a quarter of an hour, most of it on the few tableaux that are too large.

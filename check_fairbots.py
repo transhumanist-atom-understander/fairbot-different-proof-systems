@@ -3,7 +3,7 @@ decide-provability say which are theorems.
 
     $ uv run check_fairbots.py /path/to/decide-provability
 
-The decider must be on the branch `claude/sharp-keller-cl98d2`, which has boxes of several
+The decider must be on the branch `claude/zealous-dijkstra-s7jz75`, which has boxes of several
 systems, as the wrapper that `pyproject.toml` asks for is.
 
 Two bots, each of which searches the proofs of one system, in one order:
@@ -211,7 +211,7 @@ SOLO = {"CooperateBot": {"cooperates": f"C{ME}", "doesn't defect": f"¬D{ME}"},
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("decider", help="a checkout of decide-provability, on claude/sharp-keller-cl98d2")
+    parser.add_argument("decider", help="a checkout of decide-provability, on claude/zealous-dijkstra-s7jz75")
     parser.add_argument("--timeout", type=float, default=20, help="seconds for each tableau, and each larger frame (default 20)")
     parser.add_argument("--quick", type=float, default=2, help="seconds for each small frame, and each lemma (default 2)")
     parser.add_argument("--worlds", type=int, default=3, help="most worlds below the first in the frames searched (default 3)")

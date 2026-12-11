@@ -8,4 +8,4 @@ dependencies = ["rtableau"]
 # Boxes of several systems are experimental: they are on this branch of the wrapper, and need
 # the branch of the same name of decide-provability.
 [tool.uv.sources]
-rtableau = { git = "https://github.com/transhumanist-atom-understander/wrap-provability", branch = "claude/sharp-keller-cl98d2" }
+rtableau = { git = "https://github.com/transhumanist-atom-understander/wrap-provability", branch = "claude/zealous-dijkstra-s7jz75" }
