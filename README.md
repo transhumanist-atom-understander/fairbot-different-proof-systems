@@ -9,7 +9,7 @@ proofs in the same order*. Here
 [decide-provability](https://github.com/transhumanist-atom-understander/decide-provability),
 through [its Python
 wrapper](https://github.com/transhumanist-atom-understander/wrap-provability),
-decides six claims about that bot and about the bot of [the LessWrong
+decides ten claims about that bot and about the bot of [the LessWrong
 post](https://www.lesswrong.com/posts/4Ehdscv6z9avpkmQy/cooperation-with-simultaneous-proof-search),
 with one order of proofs and with two.
 
@@ -87,12 +87,18 @@ Two of `lesswrong`, with two orders:
 ## The claims
 
 Each claim is that something follows from a game, under an assumption:
-nothing, or that the system is consistent, `¬□⊥`, or that each system is
-sound about the bots, `□X → X`. A claim is a theorem if its tableau
-closes. Where the tableau is too large to build, the claim is seen not
-to be a theorem by a model of its negation, searched for on a frame
-given here: two inconsistent worlds, or worlds of two systems, one deep
-or two.
+nothing, or that the system is consistent, `¬□⊥`. With two systems, each
+is consistent if the other is, since they prove the same of `⊥`. The
+claims are that the bots don’t both defect, `¬(D₁ ∧ D₂)`, that one
+doesn’t cooperate while the other defects, `¬(C₁ ∧ D₂)`, and that both
+cooperate, `C₁ ∧ C₂`. The games are the same with the bots exchanged, so
+`¬(C₁ ∧ D₂)` stands for `¬(D₁ ∧ C₂)` too.
+
+A claim is a theorem if its tableau closes. A claim that is given a
+frame here is instead seen not to be a theorem by a model of its
+negation, searched for on that frame, which is a smaller model than its
+tableau gives: two inconsistent worlds, or worlds of two systems, one
+deep or two.
 
 ``` python
 PAIR, SYSTEMS = "{ sees := [{}, {}] }", "{ sees := [{ system := 1 }, { system := 2 }] }"
@@ -101,11 +107,15 @@ DEEP = SYSTEMS.replace(" }", f", sees := {SYSTEMS[10:-2]} }}", 2)
 # The bot, its boxes, what is assumed, the claim, and the frame of a countermodel if it has one.
 CLAIMS = [
     (noting, ONE, "", "¬(D₁ ∧ D₂)", None),
-    (noting, ONE, "sound", "C₁ ∧ C₂", PAIR),
+    (noting, ONE, "consistent", "¬(C₁ ∧ D₂)", None),
+    (noting, ONE, "consistent", "C₁ ∧ C₂", PAIR),
     (lesswrong, ONE, "consistent", "¬(D₁ ∧ D₂)", None),
+    (lesswrong, ONE, "consistent", "¬(C₁ ∧ D₂)", None),
     (lesswrong, ONE, "consistent", "C₁ ∧ C₂", None),
-    (noting, TWO, "sound", "¬(D₁ ∧ D₂)", SYSTEMS),
-    (lesswrong, TWO, "sound", "¬(D₁ ∧ D₂)", DEEP),
+    (noting, TWO, "consistent", "¬(D₁ ∧ D₂)", SYSTEMS),
+    (noting, TWO, "consistent", "¬(C₁ ∧ D₂)", None),
+    (lesswrong, TWO, "consistent", "¬(D₁ ∧ D₂)", DEEP),
+    (lesswrong, TWO, "consistent", "¬(C₁ ∧ D₂)", None),
 ]
 ```
 
@@ -117,10 +127,9 @@ from rtableau import Decider
 rows, models = [], []
 with Decider(os.environ["DECIDE_PROVABILITY"], timeout=None) as d:
     for bot, boxes, assumed, claim, frame in CLAIMS:
-        given = {"": "⊤", "consistent": f"¬{boxes[0]}⊥",
-                 "sound": " ∧ ".join(f"({box}{x} → {x})" for box in dict.fromkeys(boxes) for x in ABOUT)}[assumed]
+        given = {"": "⊤", "consistent": f"¬{boxes[0]}⊥"}[assumed]
         argument = d.argument(game(bot, *boxes), f"{given} → {claim}")
-        if frame:   # the tableau is too large: a model of the negation, on a frame
+        if frame:   # a model of the negation, on a frame
             model = d.model_on(f"¬({argument})", frame)
             found, by = ("not a theorem", "a countermodel") if model else ("undecided", "no model on the frame")
             models += [(bot, boxes, assumed, claim, model)] if model else []
@@ -134,16 +143,23 @@ with Decider(os.environ["DECIDE_PROVABILITY"], timeout=None) as d:
 | Bot | Orders of proofs | Assumed | Claim | Is | By |
 |----|----|----|----|----|----|
 | `noting` | one | nothing | `¬(D₁ ∧ D₂)` | **a theorem** | its tableau closes |
-| `noting` | one | sound | `C₁ ∧ C₂` | **not a theorem** | a countermodel |
+| `noting` | one | consistent | `¬(C₁ ∧ D₂)` | **a theorem** | its tableau closes |
+| `noting` | one | consistent | `C₁ ∧ C₂` | **not a theorem** | a countermodel |
 | `lesswrong` | one | consistent | `¬(D₁ ∧ D₂)` | **a theorem** | its tableau closes |
+| `lesswrong` | one | consistent | `¬(C₁ ∧ D₂)` | **a theorem** | its tableau closes |
 | `lesswrong` | one | consistent | `C₁ ∧ C₂` | **a theorem** | its tableau closes |
-| `noting` | two | sound | `¬(D₁ ∧ D₂)` | **not a theorem** | a countermodel |
-| `lesswrong` | two | sound | `¬(D₁ ∧ D₂)` | **not a theorem** | a countermodel |
+| `noting` | two | consistent | `¬(D₁ ∧ D₂)` | **not a theorem** | a countermodel |
+| `noting` | two | consistent | `¬(C₁ ∧ D₂)` | **a theorem** | its tableau closes |
+| `lesswrong` | two | consistent | `¬(D₁ ∧ D₂)` | **not a theorem** | a countermodel |
+| `lesswrong` | two | consistent | `¬(C₁ ∧ D₂)` | **a theorem** | its tableau closes |
 
 With one order of proofs, two of the post’s bot never both defect, but
-need not cooperate, even if the system is sound; two of the LessWrong
-bot cooperate, if it is consistent. With two orders, both bots can
-defect on each other, even if both systems are sound.
+need not cooperate, even if the system is consistent; two of the
+LessWrong bot cooperate, if it is. With two orders, both bots can defect
+on each other, though the systems are consistent. But with one order or
+two, and either bot, it is refuted that one cooperates while the other
+defects, if the systems are consistent: the bots do the same, whatever
+they do.
 
 ## The countermodels
 
@@ -152,7 +168,7 @@ Each is a Lean term, a world and the worlds below it, as the wrapper’s
 it `sees`, the `system` it is of, and the `order` in which boxed
 formulas are first witnessed there.
 
-Two of `noting`, with one order, sound, where `C₁ ∧ C₂` fails:
+Two of `noting`, with one order, consistent, where `C₁ ∧ C₂` fails:
 
 ``` lean
 { sees := [
@@ -160,7 +176,7 @@ Two of `noting`, with one order, sound, where `C₁ ∧ C₂` fails:
   { letters := ["D₁", "C₂"], order := [["□D₂"], ["□C₂"], ["□C₁"], ["□D₁"]] } ] }
 ```
 
-Two of `noting`, with two orders, sound, where `¬(D₁ ∧ D₂)` fails:
+Two of `noting`, with two orders, consistent, where `¬(D₁ ∧ D₂)` fails:
 
 ``` lean
 { letters := ["D₁", "D₂"], order := [["□₁D₂"], ["□₁D₁"], ["□₂D₁"], ["□₂D₂"]], sees := [
@@ -168,7 +184,8 @@ Two of `noting`, with two orders, sound, where `¬(D₁ ∧ D₂)` fails:
   { system := 2, letters := ["D₁", "D₂"] } ] }
 ```
 
-Two of `lesswrong`, with two orders, sound, where `¬(D₁ ∧ D₂)` fails:
+Two of `lesswrong`, with two orders, consistent, where `¬(D₁ ∧ D₂)`
+fails:
 
 ``` lean
 { letters := ["D₂", "D₁"], order := [["□₂D₂"], ["□₂D₁"], ["□₁D₁"], ["□₁D₂"]], sees := [
