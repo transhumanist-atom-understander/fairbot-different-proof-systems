@@ -1,0 +1,721 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\usepackage{amssymb,booktabs,longtable,array}
+\usepackage{forest}
+\usetikzlibrary{shapes.multipart}
+\newcommand{\Rm}{\mathrm{R}^-}
+\newcommand{\GL}{\mathrm{GL}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={FairBots that search proofs in different orders},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{FairBots that search proofs in different orders}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+
+
+\href{tumblr-posts/one-proof-system.md}{The post} defines a FairBot and
+notes that two of them can't defect on each other \emph{as long as they
+search proofs in the same order}. Here
+\href{https://github.com/transhumanist-atom-understander/decide-provability}{decide-provability},
+through
+\href{https://github.com/transhumanist-atom-understander/wrap-provability}{its
+Python wrapper}, decides ten claims about that bot and about the bot of
+\href{https://www.lesswrong.com/posts/4Ehdscv6z9avpkmQy/cooperation-with-simultaneous-proof-search}{the
+LessWrong post}, with one order of proofs and with two. Then it is asked
+why two of the post's bot need not cooperate, and why two of the
+LessWrong bot do.
+
+Everything marked \(\vdash\) or \(\nvdash\) here was decided when this
+document was rendered, and every model was found then, or checked.
+
+\section{The bots}\label{the-bots}
+
+\emph{Noting} is the post's bot, read literally, and \emph{LessWrong}
+the bot of the LessWrong post. \(C_1\) says that bot 1 cooperates and
+\(D_1\) that it defects, and \(\Box A < \Box B\) that a proof of \(A\)
+is found before any of \(B\); \(\Box A \leq \Box B\), that one is found
+and none of \(B\) before it. With one order of proofs both bots search
+the proofs of \(\Box\). With two, bot 1 searches those of \(\Box_1\) and
+bot 2 those of \(\Box_2\), which prove the same of the bots:
+\(\Box_1 X \leftrightarrow \Box_2 X\) for \(X\) any of
+\(C_1, C_2, D_1, D_2, \bot\). What the bots are is true, and provable in
+each system.
+
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+Noting, with one order:
+\begin{align*}
+& D_1 \leftrightarrow ((\Box D_2 < \Box C_2) \land (\Box D_2 < \Box D_1)) \\
+& C_1 \leftrightarrow (\Box C_2 \land \lnot ((\Box D_2 < \Box C_2) \land (\Box D_2 < \Box D_1))) \\
+& D_2 \leftrightarrow ((\Box D_1 < \Box C_1) \land (\Box D_1 < \Box D_2)) \\
+& C_2 \leftrightarrow (\Box C_1 \land \lnot ((\Box D_1 < \Box C_1) \land (\Box D_1 < \Box D_2))) \\
+\end{align*}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\linewidth}
+LessWrong, with one order:
+\begin{align*}
+& C_1 \leftrightarrow (\Box \Box C_2 \leq \Box (\Box D_2 < \Box D_1)) \\
+& D_1 \leftrightarrow (\Box (\Box D_2 < \Box D_1) < \Box \Box C_2) \\
+& C_2 \leftrightarrow (\Box \Box C_1 \leq \Box (\Box D_1 < \Box D_2)) \\
+& D_2 \leftrightarrow (\Box (\Box D_1 < \Box D_2) < \Box \Box C_1) \\
+\end{align*}
+\end{minipage}
+
+\noindent
+\begin{minipage}[t]{0.49\linewidth}
+Noting, with two orders:
+\begin{align*}
+& D_1 \leftrightarrow ((\Box_{1}D_2 < \Box_{1}C_2) \land (\Box_{1}D_2 < \Box_{1}D_1)) \\
+& C_1 \leftrightarrow (\Box_{1}C_2 \land \lnot ((\Box_{1}D_2 < \Box_{1}C_2) \land (\Box_{1}D_2 < \Box_{1}D_1))) \\
+& D_2 \leftrightarrow ((\Box_{2}D_1 < \Box_{2}C_1) \land (\Box_{2}D_1 < \Box_{2}D_2)) \\
+& C_2 \leftrightarrow (\Box_{2}C_1 \land \lnot ((\Box_{2}D_1 < \Box_{2}C_1) \land (\Box_{2}D_1 < \Box_{2}D_2))) \\
+\end{align*}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.49\linewidth}
+LessWrong, with two orders:
+\begin{align*}
+& C_1 \leftrightarrow (\Box_{1}\Box_{2}C_2 \leq \Box_{1}(\Box_{2}D_2 < \Box_{2}D_1)) \\
+& D_1 \leftrightarrow (\Box_{1}(\Box_{2}D_2 < \Box_{2}D_1) < \Box_{1}\Box_{2}C_2) \\
+& C_2 \leftrightarrow (\Box_{2}\Box_{1}C_1 \leq \Box_{2}(\Box_{1}D_1 < \Box_{1}D_2)) \\
+& D_2 \leftrightarrow (\Box_{2}(\Box_{1}D_1 < \Box_{1}D_2) < \Box_{2}\Box_{1}C_1) \\
+\end{align*}
+\end{minipage}
+
+\section{The claims}\label{the-claims}
+
+Each claim is that something follows from a game, under an assumption:
+nothing, or that the system is consistent, \(\lnot\Box\bot\). The claims
+are that the bots don't both defect, that one doesn't cooperate while
+the other defects, and that both cooperate. The games are the same with
+the bots exchanged, so \(\lnot(C_1 \land D_2)\) stands for
+\(\lnot(D_1 \land C_2)\) too.
+
+A claim is a theorem if its tableau closes. A claim that is not a
+theorem is given a countermodel here, searched for on a small frame.
+
+\begin{longtable*}{llrcll}
+\toprule
+Bots & Orders of proofs & Assumed &  & Claim & By \\ \midrule
+Noting & one &  & $\vdash$ & $\lnot (D_1 \land D_2)$ & its tableau \\
+Noting & one & $\lnot \Box \bot$ & $\vdash$ & $\lnot (C_1 \land D_2)$ & its tableau \\
+Noting & one & $\lnot \Box \bot$ & $\nvdash$ & $C_1 \land C_2$ & countermodel 1 \\
+LessWrong & one & $\lnot \Box \bot$ & $\vdash$ & $\lnot (D_1 \land D_2)$ & its tableau \\
+LessWrong & one & $\lnot \Box \bot$ & $\vdash$ & $\lnot (C_1 \land D_2)$ & its tableau \\
+LessWrong & one & $\lnot \Box \bot$ & $\vdash$ & $C_1 \land C_2$ & its tableau \\
+Noting & two & $\lnot \Box_{1}\bot$ & $\nvdash$ & $\lnot (D_1 \land D_2)$ & countermodel 2 \\
+Noting & two & $\lnot \Box_{1}\bot$ & $\vdash$ & $\lnot (C_1 \land D_2)$ & its tableau \\
+LessWrong & two & $\lnot \Box_{1}\bot$ & $\nvdash$ & $\lnot (D_1 \land D_2)$ & countermodel 3 \\
+LessWrong & two & $\lnot \Box_{1}\bot$ & $\vdash$ & $\lnot (C_1 \land D_2)$ & its tableau \\
+\bottomrule
+\end{longtable*}
+
+With one order of proofs, two of the post's bot never both defect, but
+need not cooperate, even if the system is consistent; two of the
+LessWrong bot cooperate, if it is. With two orders, both bots can defect
+on each other, though the systems are consistent. But with one order or
+two, and either bot, it is refuted that one cooperates while the other
+defects, if the systems are consistent: the bots do the same, whatever
+they do.
+
+In a countermodel, a world sees the worlds below it. By each world is
+what holds there: its sentence letters, and the order in which the boxed
+formulas that first hold there are witnessed, with \(\approx\) for those
+witnessed together. An arrow with a number is to a world of that system.
+
+Countermodel 1. Noting, with one order, where \(C_1 \land C_2\) fails:
+
+\begin{center}
+\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}}
+    [{$w_{1}$\nodepart{two}$\Vdash D_2, C_1, b_{1} < b_{2} < b_{3} < b_{4}$}]
+    [{$w_{2}$\nodepart{two}$\Vdash D_1, C_2, b_{3} < b_{1} < b_{4} < b_{2}$}]]
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{1} = \Box C_2$};
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{2} = \Box D_1$};
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{3} = \Box D_2$};
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{4} = \Box C_1$};
+\end{forest}
+\end{center}
+
+Countermodel 2. Noting, with two orders, where \(\lnot (D_1 \land D_2)\)
+fails:
+
+\begin{center}
+\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash D_1, D_2, b_{1} < b_{2} < b_{3} < b_{4}$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_1, D_2$}, edge label={node[midway, right, inner sep=2pt, font=\scriptsize]{$1$}}]
+    [{$w_{2}$\nodepart{two}$\Vdash D_1, D_2$}, edge label={node[midway, right, inner sep=2pt, font=\scriptsize]{$2$}}]]
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{1} = \Box_{1}D_2$};
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{2} = \Box_{1}D_1$};
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{3} = \Box_{2}D_1$};
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{4} = \Box_{2}D_2$};
+\end{forest}
+\end{center}
+
+Countermodel 3. LessWrong, with two orders, where
+\(\lnot (D_1 \land D_2)\) fails:
+
+\begin{center}
+\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash D_2, D_1, b_{1} < b_{2} < b_{3} < b_{4}$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_2, D_1$}, edge label={node[midway, right, inner sep=2pt, font=\scriptsize]{$1$}}
+      [{$w_{2}$\nodepart{two}$\Vdash D_2, D_1$}, edge label={node[midway, right, inner sep=2pt, font=\scriptsize]{$1$}}]
+      [{$w_{3}$\nodepart{two}$\Vdash D_2, D_1$}, edge label={node[midway, right, inner sep=2pt, font=\scriptsize]{$2$}}]]
+    [{$w_{4}$\nodepart{two}$\Vdash D_2, D_1$}, edge label={node[midway, right, inner sep=2pt, font=\scriptsize]{$2$}}
+      [{$w_{5}$\nodepart{two}$\Vdash D_2, D_1$}, edge label={node[midway, right, inner sep=2pt, font=\scriptsize]{$1$}}]
+      [{$w_{6}$\nodepart{two}$\Vdash D_2, D_1$}, edge label={node[midway, right, inner sep=2pt, font=\scriptsize]{$2$}}]]]
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{1} = \Box_{2}D_2$};
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{2} = \Box_{2}D_1$};
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{3} = \Box_{1}D_1$};
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{4} = \Box_{1}D_2$};
+\end{forest}
+\end{center}
+
+\section{Why two of Noting need not
+cooperate}\label{why-two-of-noting-need-not-cooperate}
+
+What follows is with one order of proofs. \(G\) is what is hoped for,
+that the bots cooperate if the system is consistent:
+\[G \;=\; \lnot\Box\bot \to C_1 \land C_2\] Write \(F_1\) for
+\(\Box D_1 < \Box D_2\), that a proof of \(D_1\) is found before any of
+\(D_2\), and \(F_2\) for \(\Box D_2 < \Box D_1\).
+
+The post's argument needs three things of them, each a theorem of
+\(\Rm\) from the bots. Then no more is asked of the order of proofs: the
+last two lines are of \(F_1\) and \(F_2\) as sentence letters, in
+\(\GL\).
+
+\begin{longtable*}{L{0.36\linewidth}cL{0.2\linewidth}L{0.32\linewidth}}
+\toprule
+From &  &  &  \\ \midrule
+the bots & $\vdash$ & $\lnot (F_1 \land F_2)$ & They can't both be first. \\
+the bots & $\vdash$ & $D_1 \to F_2$ & Bot 1 defects only if a proof of $D_2$ came first, \\
+the bots & $\vdash$ & $D_2 \to F_1$ & and bot 2 only if one of $D_1$ did. \\
+$\lnot (F_1 \land F_2)$, $D_1 \to F_2$, $D_2 \to F_1$ & $\vdash$ & $\lnot (D_1 \land D_2)$ & So they don't both defect. \\
+$\lnot (F_1 \land F_2)$, $D_1 \to F_2$, $D_2 \to F_1$ & $\nvdash$ & $\lnot (D_1 \land C_2)$ & But one can defect while the other cooperates. \\
+\bottomrule
+\end{longtable*}
+
+That they can't both be first rules out that both defect. It says
+nothing against one being first. More does follow from the bots, and in
+a consistent system neither defects:
+
+\begin{longtable*}{lcL{0.4\linewidth}L{0.38\linewidth}}
+
+
+Noting & $\vdash$ & $D_1 \to \Box \bot$ & A bot defects only in an inconsistent system. \\
+Noting & $\vdash$ & $(\lnot \Box \bot \land \Box C_2) \to C_1$ & In a consistent one, it cooperates if $C_2$ is proved. \\
+Noting & $\vdash$ & $\lnot \Box \bot \to ((C_1 \land C_2) \leftrightarrow (\Box C_1 \land \Box C_2))$ & So there they cooperate just if the proofs they look for are found. \\
+Noting & $\vdash$ & $\Box \bot \to \lnot (D_1 \land D_2)$ & In an inconsistent system they don't both defect. \\
+Noting & $\nvdash$ & $\Box \bot \to \lnot (D_1 \land C_2)$ & But there one can defect while the other cooperates. \\
+Noting & $\nvdash$ & $\lnot \Box \bot \to (C_1 \land C_2)$ & And they need not cooperate in a consistent one. \\
+\bottomrule
+\end{longtable*}
+
+\subsection{The countermodel}\label{the-countermodel}
+
+The decider gives the models of the open branches of a tableau one at a
+time, each with nothing in it that it can do without. This is the first
+for \(G\):
+
+\begin{center}
+\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}}
+    [{$w_{1}$\nodepart{two}$\Vdash C_1, D_2, b_{1} \approx b_{2} < b_{3} \approx b_{4}$}]
+    [{$w_{2}$\nodepart{two}$\Vdash D_1, C_2, b_{4} \approx b_{3} < b_{2} \approx b_{1}$}]]
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{1} = \Box D_1$};
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{2} = \Box C_2$};
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{3} = \Box C_1$};
+  \node[anchor=north, inner sep=0pt] at ([yshift=-3mm]current bounding box.south) {$b_{4} = \Box D_2$};
+\end{forest}
+\end{center}
+
+What holds at \(w_0\), as the decider checks:
+
+\begin{longtable*}{lL{0.36\linewidth}L{0.48\linewidth}}
+
+
+$w_0 \Vdash$ & $\lnot \Box \bot$ & The system is consistent. \\
+$w_0 \Vdash$ & $\lnot C_1 \land (\lnot D_1 \land (\lnot C_2 \land \lnot D_2))$ & Neither bot does anything. \\
+$w_0 \Vdash$ & $\Diamond (\Box \bot \land (D_1 \land (C_2 \land F_2)))$ & It sees a dead end where a proof of $D_2$ is first: bot 1 defects, and bot 2 cooperates. \\
+$w_0 \Vdash$ & $\Diamond (\Box \bot \land (C_1 \land (D_2 \land F_1)))$ & And one where a proof of $D_1$ is first, and it is the other way round. \\
+$w_0 \Vdash$ & $\lnot \Box C_1 \land \lnot \Box C_2$ & So neither proof that the bots look for is found. \\
+\bottomrule
+\end{longtable*}
+
+A dead end is a world that sees nothing: the system is inconsistent
+there and everything is proved, so what a bot does is settled by the
+order of the proofs alone. In a dead end one proof of defection can be
+first, though not both, and then one bot defects and the other
+cooperates. \(w_0\) sees one of each kind, so \(C_1\) fails in one and
+\(C_2\) in the other, and neither is proved. Each bot searches for ever.
+
+So the bots need not cooperate because of what they would do if the
+system were inconsistent, which the system can't rule out.
+
+\subsection{What is missing}\label{what-is-missing}
+
+That is all that is missing. Suppose it added that no bot defects in a
+dead end, \(\Box\bot \to \lnot D_1 \land \lnot D_2\). That is consistent
+with the bots, and with it they cooperate, by lemmas that the decider
+checks: each follows from what it is given, and the last is \(G\).
+
+\begin{longtable*}{rL{0.3\linewidth}L{0.16\linewidth}L{0.42\linewidth}}
+\toprule
+ & Lemma & From &  \\ \midrule
+1 & $(\Box \bot \land \lnot D_1) \to C_1$ & the bots & In a dead end, a bot that doesn't defect cooperates: the proof it looks for is there. \\
+2 & $(\Box \bot \land \lnot D_2) \to C_2$ & the bots &  \\
+3 & $\Box \bot \to (C_1 \land C_2)$ & what was added, 1, 2 & So in a dead end both cooperate. \\
+4 & $\Box G \to (\Box C_1 \land \Box C_2)$ & 3 & If $G$ is provable, both cooperate in every world below, dead end or not: the proofs are found. \\
+5 & $(\lnot \Box \bot \land \Box C_2) \to C_1$ & the bots & In a consistent system a bot cooperates if the proof it looks for is found. \\
+6 & $(\lnot \Box \bot \land \Box C_1) \to C_2$ & the bots &  \\
+7 & $\Box G \to G$ & 4, 5, 6 & So $G$ follows from its own provability. \\
+8 & $\lnot \Box \bot \to (C_1 \land C_2)$ & 7 & And so it is true, by L\"ob's theorem. \\
+\bottomrule
+\end{longtable*}
+
+Without what was added, lemma 4 is where it stops. That \(G\) is
+provable says only that the bots cooperate in every world that is not a
+dead end, and this bot looks for a proof of \(C_2\), which has to hold
+in the dead ends too.
+
+\section{Why two of LessWrong
+cooperate}\label{why-two-of-lesswrong-cooperate}
+
+The LessWrong bot looks for a proof of \(\Box C_2\), not of \(C_2\), and
+defects on a proof of \(F_2\), not on \(F_2\). A proof of \(\Box C_2\)
+is about the worlds two steps down. Each of those is below a world that
+is not a dead end, where \(G\) has both bots cooperate, and what a bot
+has done it has provably done, so it has done it further down as well.
+No dead end is asked what happens in it.
+
+Here are the same questions asked of both bots.
+
+\begin{longtable*}{L{0.3\linewidth}cL{0.24\linewidth}cL{0.26\linewidth}}
+\toprule
+ &  & Noting &  & LessWrong \\ \midrule
+What a bot defects on. & $\vdash$ & $D_1 \to F_2$ & $\vdash$ & $D_1 \to \Box F_2$ \\
+So they don't both defect: at all, or in a consistent system. & $\vdash$ & $\lnot (D_1 \land D_2)$ & $\vdash$ & $\lnot \Box \bot \to \lnot (D_1 \land D_2)$ \\
+In a dead end they don't both defect. & $\vdash$ & $\Box \bot \to \lnot (D_1 \land D_2)$ & $\nvdash$ & $\Box \bot \to \lnot (D_1 \land D_2)$ \\
+In a dead end one doesn't defect while the other cooperates. & $\nvdash$ & $\Box \bot \to \lnot (D_1 \land C_2)$ & $\nvdash$ & $\Box \bot \to \lnot (D_1 \land C_2)$ \\
+In a consistent system, a bot cooperates if what it looks for is proved. & $\vdash$ & $(\lnot \Box \bot \land \Box C_2) \to C_1$ & $\vdash$ & $(\lnot \Box \bot \land \Box \Box C_2) \to C_1$ \\
+If $G$ is provable, what the bots look for is proved. & $\nvdash$ & $\Box G \to (\Box C_1 \land \Box C_2)$ & $\vdash$ & $\Box G \to (\Box \Box C_1 \land \Box \Box C_2)$ \\
+They cooperate if the system is consistent. & $\nvdash$ & $\lnot \Box \bot \to (C_1 \land C_2)$ & $\vdash$ & $\lnot \Box \bot \to (C_1 \land C_2)$ \\
+\bottomrule
+\end{longtable*}
+
+In a dead end the LessWrong bot does worse than the post's: there both
+can defect. It doesn't have to do well there.
+
+\subsection{What the order of proofs
+gives}\label{what-the-order-of-proofs-gives}
+
+That \(G\) follows for the LessWrong bot is in the table of claims, by a
+tableau too large to read. Here it is in two parts. The first is what is
+used of the order of proofs: that they can't both be first, and nine
+facts about a bot, each a theorem of \(\Rm\) from what the bot is. They
+are written for bot 1, and hold for bot 2 with the bots exchanged.
+
+\begin{longtable*}{lcL{0.3\linewidth}L{0.48\linewidth}}
+
+
+first & $\Rm \vdash$ & $\lnot (F_1 \land F_2)$ & They can't both be first. \\
+stays C & $\Rm \vdash$ & $C_1 \to \Box C_1$ & What a bot has done it has provably done: its search is over. \\
+stays D & $\Rm \vdash$ & $D_1 \to \Box D_1$ &  \\
+stays F & $\Rm \vdash$ & $F_1 \to \Box F_1$ & A proof that was found first provably was. \\
+once & $\Rm \vdash$ & $\lnot (C_1 \land D_1)$ & A bot doesn't do both. \\
+acts & $\Rm \vdash$ & $\Box \Box C_2 \to (C_1 \lor D_1)$ & Once $\Box C_2$ is proved, bot 1 does one thing or the other. \\
+why & $\Rm \vdash$ & $D_1 \to \Box F_2$ & It defects only on a proof that a proof of $D_2$ is first. \\
+early & $\Rm \vdash$ & $(\Box \Box C_2 \land \lnot \Box F_2) \to C_1$ & If $\Box C_2$ is proved and that is not, it cooperates: what is proved comes before what is not. \\
+found & $\Rm \vdash$ & $F_1 \to \Box D_1$ & A proof that is first is a proof. \\
+late & $\Rm \vdash$ & $(\Box D_1 \land \Diamond F_2) \to F_2$ & If $D_1$ is proved already, $D_2$ can't come to be proved before it. \\
+\bottomrule
+\end{longtable*}
+
+\subsection{From those, in GL}\label{from-those-in-gl}
+
+The second part is of \(F_1\) and \(F_2\) as sentence letters. Nothing
+in it is a comparison, so the decider knows nothing of the order of
+proofs but the facts it is given, and decides in \(\GL\). Each lemma is
+given the facts and lemmas that it names, and no others.
+
+\begin{longtable*}{rL{0.2\linewidth}L{0.2\linewidth}L{0.46\linewidth}}
+\toprule
+ & $\GL \vdash$ & From &  \\ \midrule
+1 & $F_2 \to \Box \Box \bot$ & first, found$_2$, why$_2$, stays F$_2$ & If a proof of $D_2$ is first, bot 2 provably defects, so provably has a proof that one of $D_1$ is first. Two steps down both are first: there is nothing there. \\
+2 & $F_2 \to \Box \bot$ & first, 1, found$_2$, stays F$_2$, early$_2$, stays C$_2$, once$_2$ & And nothing one step down. If there were, $F_1$ fails there, so it is not proved, and $\Box\Box C_1$ is, since $\Box\Box\bot$ is. So bot 2 cooperates, provably, though it provably defects. \\
+3 & $D_1 \to \Box \bot$ & 2, stays D, why, late & So a bot defects only in an inconsistent system. $D_1$ is then proved, and $F_2$. In a consistent system $F_2$ holds somewhere below, so it holds already, and the system is inconsistent. \\
+4 & $(\lnot \Box \bot \land \Box \Box C_2) \to C_1$ & 3, acts & In a consistent system a bot cooperates if what it looks for is proved. \\
+5 & $\Box G \to (\Box \Box C_1 \land \Box \Box C_2)$ & stays C, stays C$_2$ & If $G$ is provable, what they look for is proved: a world two steps down is below a dead end, with nothing below it, or below a world where both have cooperated, and so have further down. \\
+6 & $\Box G \to G$ & 4, 4$_2$, 5 & So $G$ follows from its own provability. \\
+7 & $\lnot \Box \bot \to (C_1 \land C_2)$ & 6 & And so it is true, by L\"ob's theorem. \\
+\bottomrule
+\end{longtable*}
+
+The first four are of bot 1, and hold of bot 2 with the bots exchanged;
+a subscript 2 is a fact or a lemma of bot 2. That the bots can't both be
+first is used twice, in the first two, and one box further in than the
+post's bot uses it: not of what the bots do, but of what they have
+proofs of.
+
+\subsection{What there is without each
+fact}\label{what-there-is-without-each-fact}
+
+A lemma doesn't follow without a fact or a lemma that it is given, and
+the decider has a countermodel: something that what was left out is
+there to exclude. Here is the first for each. There is one exception.
+Lemma 2 follows without lemma 1, which is only a stepping stone to it:
+its tableau then closes by Löb's rule, and is harder to read.
+
+\begin{longtable*}{rL{0.2\linewidth}L{0.3\linewidth}c}
+\toprule
+ & $\GL \nvdash$ & Without & There can be \\ \midrule
+1 & $F_2 \to \Box \Box \bot$ & first: $\lnot (F_1 \land F_2)$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash F_2$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_2, F_2$}
+      [{$w_{2}$\nodepart{two}$\Vdash D_2, F_2, F_1$}]]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & found$_2$: $F_2 \to \Box D_2$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash F_2$}
+    [{$w_{1}$\nodepart{two}$\Vdash F_2$}
+      [{$w_{2}$\nodepart{two}$\Vdash F_2$}]]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & why$_2$: $D_2 \to \Box F_1$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash F_2$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_2, F_2$}
+      [{$w_{2}$\nodepart{two}$\Vdash D_2, F_2$}]]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & stays F$_2$: $F_2 \to \Box F_2$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash F_2$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_2$}
+      [{$w_{2}$\nodepart{two}$\Vdash D_2, F_1$}]]]
+\end{forest}} \\
+\addlinespace[3mm] \midrule \addlinespace[3mm] 2 & $F_2 \to \Box \bot$ & first: $\lnot (F_1 \land F_2)$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash F_2$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_2, F_2, F_1$}]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & found$_2$: $F_2 \to \Box D_2$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash F_2, C_2$}
+    [{$w_{1}$\nodepart{two}$\Vdash F_2, C_2$}]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & stays F$_2$: $F_2 \to \Box F_2$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash F_2$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_2, F_1$}]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & early$_2$: $(\Box \Box C_1 \land \lnot \Box F_1) \to C_2$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash F_2$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_2, F_2$}]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & stays C$_2$: $C_2 \to \Box C_2$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash F_2, C_2$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_2, F_2$}]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & once$_2$: $\lnot (C_2 \land D_2)$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash F_2, C_2$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_2, F_2, C_2$}]]
+\end{forest}} \\
+\addlinespace[3mm] \midrule \addlinespace[3mm] 3 & $D_1 \to \Box \bot$ & 2: $F_2 \to \Box \bot$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash D_1, F_2$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_1, F_2$}]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & stays D: $D_1 \to \Box D_1$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash D_1$}
+    [{$w_{1}$\nodepart{two}$\Vdash F_2$}]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & why: $D_1 \to \Box F_2$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash D_1$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_1$}]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & late: $(\Box D_1 \land \Diamond F_2) \to F_2$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash D_1$}
+    [{$w_{1}$\nodepart{two}$\Vdash D_1, F_2$}]]
+\end{forest}} \\
+\addlinespace[3mm] \midrule \addlinespace[3mm] 4 & $(\lnot \Box \bot \land \Box \Box C_2) \to C_1$ & 3: $D_1 \to \Box \bot$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash D_1$}
+    [{$w_{1}$\nodepart{two}$\Vdash C_1$}]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & acts: $\Box \Box C_2 \to (C_1 \lor D_1)$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}}
+    [{$w_{1}$\nodepart{two}}]]
+\end{forest}} \\
+\addlinespace[3mm] \midrule \addlinespace[3mm] 5 & $\Box G \to (\Box \Box C_1 \land \Box \Box C_2)$ & stays C: $C_1 \to \Box C_1$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}}
+    [{$w_{1}$\nodepart{two}$\Vdash C_1, C_2$}
+      [{$w_{2}$\nodepart{two}$\Vdash C_2$}]]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & stays C$_2$: $C_2 \to \Box C_2$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}}
+    [{$w_{1}$\nodepart{two}$\Vdash C_1, C_2$}
+      [{$w_{2}$\nodepart{two}$\Vdash C_1$}]]]
+\end{forest}} \\
+\addlinespace[3mm] \midrule \addlinespace[3mm] 6 & $\Box G \to G$ & 4: $(\lnot \Box \bot \land \Box \Box C_2) \to C_1$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash C_2$}
+    [{$w_{1}$\nodepart{two}}]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & 4$_2$: $(\lnot \Box \bot \land \Box \Box C_1) \to C_2$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}$\Vdash C_1$}
+    [{$w_{1}$\nodepart{two}}]]
+\end{forest}} \\
+\addlinespace[4mm]  &  & 5: $\Box G \to (\Box \Box C_1 \land \Box \Box C_2)$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}}
+    [{$w_{1}$\nodepart{two}$\Vdash C_1, C_2$}
+      [{$w_{2}$\nodepart{two}}]]]
+\end{forest}} \\
+\addlinespace[3mm] \midrule \addlinespace[3mm] 7 & $\lnot \Box \bot \to (C_1 \land C_2)$ & 6: $\Box G \to G$ & \raisebox{-0.5\height}{\begin{forest}
+  for tree={rectangle split, rectangle split horizontal, rectangle split parts=2, inner sep=2pt,
+    anchor=text, parent anchor=one south, child anchor=one north, l=12mm, l sep=0pt, s sep=5mm,
+    edge={->, >=stealth}}
+  [{$w_{0}$\nodepart{two}}
+    [{$w_{1}$\nodepart{two}}]]
+\end{forest}} \\
+\bottomrule
+\end{longtable*}
+
+Without ``they can't both be first'' there is a world where both are,
+one step down or two, and that is all that stands between a proof of
+\(D_2\) being first and a consistent system.
+
+
+
+
+\end{document}

@@ -5,3 +5,7 @@ uv.lock
 README_files/
 *.quarto_ipynb
 decide-provability/
+fairbots.log
+fairbots.pdf
+fairbots.aux
+fairbots_files/
